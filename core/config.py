@@ -1,2 +1,2 @@
 APP_VERSION = "v1.1.8"
-GITHUB_REPO = "Media-Hub-Site/LinkConverter"
+GITHUB_REPO = "UnifySuite/LinkConverter"

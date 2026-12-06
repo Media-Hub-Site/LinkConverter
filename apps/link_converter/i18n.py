@@ -1,7 +1,7 @@
 """
 apps/link_converter/i18n.py
 ───────────────────────────
-Gestor de internacionalización ligero para MediaHub-LinkConverter.
+Gestor de internacionalización ligero para UnifySuite-LinkConverter.
 """
 
 import os
@@ -13,7 +13,7 @@ _CURRENT_LANG = None
 
 STRINGS = {
     "es": {
-        "app_title": "Convertidor de Links — Media Hub",
+        "app_title": "Convertidor de Links — UnifySuite",
         "header_title": "Convertidor de Links",
         "header_subtitle": "Descarga de videos, audios y playlists en lote",
         "btn_add_link": "Añadir Enlace",
@@ -26,7 +26,7 @@ STRINGS = {
         "empty_prompt": "Pega o añade un enlace arriba para comenzar a descargar.",
     },
     "en": {
-        "app_title": "Link Converter — Media Hub",
+        "app_title": "Link Converter — UnifySuite",
         "header_title": "Link Converter",
         "header_subtitle": "Batch video, audio and playlist downloader",
         "btn_add_link": "Add Link",
@@ -55,7 +55,7 @@ def get_current_language() -> str:
                 return _CURRENT_LANG
 
     # 2. Environment variables
-    for env_var in ("MEDIAHUB_APP_LANG", "MEDIAHUB_LANG", "LANG"):
+    for env_var in ("UNIFYSUITE_APP_LANG", "UNIFYSUITE_LANG", "LANG"):
         val = os.environ.get(env_var, "").lower()
         if val.startswith("es"):
             _CURRENT_LANG = "es"

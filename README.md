@@ -1,6 +1,6 @@
-﻿# 🔗 MediaHub — Link Converter (Downloader)
+﻿# 🔗 UnifySuite — Link Converter (Downloader)
 
-Descargador inteligente de contenido multimedia. Parte del ecosistema **Media Hub**.
+Descargador inteligente de contenido multimedia. Parte del ecosistema **UnifySuite**.
 
 ## Plataformas soportadas
 YouTube, TikTok, Instagram, Twitter/X, Facebook, Vimeo, Twitch y más.
@@ -21,4 +21,4 @@ python main.py
 \\\
 
 > Requiere FFmpeg instalado en el PATH.
-> Parte del ecosistema [Media Hub](https://github.com/Media-Hub-Site)
+> Parte del ecosistema [UnifySuite](https://github.com/UnifySuite)

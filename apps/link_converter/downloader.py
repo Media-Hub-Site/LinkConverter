@@ -27,9 +27,9 @@ def _get_ffmpeg_binary_path() -> str | None:
         if p and os.path.isfile(p):
             return p
 
-    # 2. Carpeta global compartida de Media Hub (~/.mediahub/bin)
+    # 2. Carpeta global compartida de UnifySuite (~/.unifysuite/bin)
     user_home = os.environ.get("USERPROFILE") or os.path.expanduser("~")
-    hub_bin = os.path.join(user_home, ".mediahub", "bin")
+    hub_bin = os.path.join(user_home, ".unifysuite", "bin")
     hub_ffmpeg = os.path.join(hub_bin, "ffmpeg.exe")
     hub_ffprobe = os.path.join(hub_bin, "ffprobe.exe")
 

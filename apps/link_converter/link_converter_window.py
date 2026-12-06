@@ -409,7 +409,7 @@ class LinkConverterWindow(QWidget):
         apply_window_theme(self)
         self._colors = get_app_colors()
 
-        icon_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "hub", "Media-Hub.ico")
+        icon_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "hub", "UnifySuite.ico")
         if os.path.isfile(icon_path):
             self.setWindowIcon(QIcon(icon_path))
 
