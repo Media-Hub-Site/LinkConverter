@@ -37,8 +37,8 @@ APP_NAME = 'Convertidor de Links'
 APP_ID = 'link'
 GITHUB_REPO = 'UnifySuite/LinkConverter'
 DEFAULT_VERSION = '1.1.8'
-FALLBACK_SETUP_ASSET = 'UnifySuite-LinkConverter-Setup.exe'
-FALLBACK_ZIP_ASSET = 'UnifySuite-LinkConverter.zip'
+FALLBACK_SETUP_ASSET = 'LinkConverter-Setup.exe'
+FALLBACK_ZIP_ASSET = 'LinkConverter.zip'
 EXCLUDED_ASSETS = ()
 
 API_URL = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"

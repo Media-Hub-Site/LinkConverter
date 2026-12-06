@@ -1,4 +1,4 @@
-name: Build and Release UnifySuite-LinkConverter
+name: Build and Release LinkConverter
 
 on:
   push:
@@ -54,16 +54,16 @@ jobs:
           UNIFYSUITE_CERT_BASE64: ${{ secrets.UNIFYSUITE_CERT_BASE64 || secrets.MEDIAHUB_CERT_BASE64 }}
           UNIFYSUITE_CERT_PASSWORD: ${{ secrets.UNIFYSUITE_CERT_PASSWORD || secrets.MEDIAHUB_CERT_PASSWORD }}
         run: |
-          if (Test-Path "dist\UnifySuite-LinkConverter\UnifySuite-LinkConverter.exe") {
-            .\scripts\sign_binary.ps1 -FilePath "dist\UnifySuite-LinkConverter\UnifySuite-LinkConverter.exe"
+          if (Test-Path "dist\LinkConverter\LinkConverter.exe") {
+            .\scripts\sign_binary.ps1 -FilePath "dist\LinkConverter\LinkConverter.exe"
           } else {
-            Write-Error "No se encontró el ejecutable a firmar: dist\UnifySuite-LinkConverter\UnifySuite-LinkConverter.exe"
+            Write-Error "No se encontró el ejecutable a firmar: dist\LinkConverter\LinkConverter.exe"
             exit 1
           }
 
       - name: Compress Build to ZIP
         run: |
-          Compress-Archive -Path "dist\UnifySuite-LinkConverter\*" -DestinationPath "UnifySuite-LinkConverter.zip" -Force
+          Compress-Archive -Path "dist\LinkConverter\*" -DestinationPath "LinkConverter.zip" -Force
 
       - name: Update Inno Setup AppVersion
         shell: pwsh
@@ -85,10 +85,10 @@ jobs:
           UNIFYSUITE_CERT_BASE64: ${{ secrets.UNIFYSUITE_CERT_BASE64 || secrets.MEDIAHUB_CERT_BASE64 }}
           UNIFYSUITE_CERT_PASSWORD: ${{ secrets.UNIFYSUITE_CERT_PASSWORD || secrets.MEDIAHUB_CERT_PASSWORD }}
         run: |
-          if (Test-Path "Output\UnifySuite-LinkConverter-Setup.exe") {
-            .\scripts\sign_binary.ps1 -FilePath "Output\UnifySuite-LinkConverter-Setup.exe"
+          if (Test-Path "Output\LinkConverter-Setup.exe") {
+            .\scripts\sign_binary.ps1 -FilePath "Output\LinkConverter-Setup.exe"
           } else {
-            Write-Error "No se encontró el instalador a firmar: Output\UnifySuite-LinkConverter-Setup.exe"
+            Write-Error "No se encontró el instalador a firmar: Output\LinkConverter-Setup.exe"
             exit 1
           }
 
@@ -96,10 +96,10 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag_name.outputs.TAG }}
-          name: UnifySuite-LinkConverter ${{ steps.tag_name.outputs.TAG }}
+          name: LinkConverter ${{ steps.tag_name.outputs.TAG }}
           files: |
-            UnifySuite-LinkConverter.zip
-            Output/UnifySuite-LinkConverter-Setup.exe
+            LinkConverter.zip
+            Output/LinkConverter-Setup.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
